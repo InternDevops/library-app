@@ -1,0 +1,8 @@
+.container {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-faint);
+}
+.icon { font-size: 3rem; margin-bottom: 1rem; }
+.message { font-size: 1rem; font-weight: 500; color: var(--text-secondary); }
+.subtext { margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted); }

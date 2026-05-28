@@ -1,0 +1,127 @@
+/* ─── CSS Custom Properties ──────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-page:          #f5f6fa;
+  --bg-surface:       #ffffff;
+  --bg-surface-alt:   #f9fafb;
+  --bg-hover:         #fafafa;
+  --bg-raised:        #f3f4f6;
+  --bg-raised-hover:  #e5e7eb;
+  --bg-input:         #ffffff;
+
+  /* Borders */
+  --border:           #e5e7eb;
+  --border-input:     #d1d5db;
+
+  /* Text */
+  --text-primary:     #1a1a2e;
+  --text-secondary:   #4b5563;
+  --text-muted:       #6b7280;
+  --text-faint:       #9ca3af;
+  --text-label:       #374151;
+
+  /* Accent green */
+  --accent:           #4f7942;
+  --accent-hover:     #3d6133;
+
+  /* Semantic */
+  --error:            #dc2626;
+  --overdue-bg:       #fff5f5;
+  --overdue-text:     #dc2626;
+
+  /* Navbar (dark in both modes; just adjusts depth) */
+  --nav-bg:               #1a1a2e;
+  --nav-brand:            #a8d5a2;
+  --nav-link:             #c9d1d9;
+  --nav-link-hover-bg:    rgba(255,255,255,0.08);
+  --nav-link-active-bg:   rgba(168,213,162,0.20);
+  --nav-link-active:      #a8d5a2;
+}
+
+[data-theme="dark"] {
+  --bg-page:          #111218;
+  --bg-surface:       #1c1e2e;
+  --bg-surface-alt:   #161724;
+  --bg-hover:         #20223a;
+  --bg-raised:        #282b42;
+  --bg-raised-hover:  #323658;
+  --bg-input:         #1c1e2e;
+
+  --border:           #2d3050;
+  --border-input:     #3a3d60;
+
+  --text-primary:     #e2e6f0;
+  --text-secondary:   #a8b2c4;
+  --text-muted:       #7a8499;
+  --text-faint:       #555e72;
+  --text-label:       #bec8d8;
+
+  --accent:           #6daa60;
+  --accent-hover:     #5a9050;
+
+  --error:            #f87171;
+  --overdue-bg:       #2a1616;
+  --overdue-text:     #f87171;
+
+  --nav-bg:               #0e0f1a;
+  --nav-brand:            #a8d5a2;
+  --nav-link:             #7a8499;
+  --nav-link-hover-bg:    rgba(255,255,255,0.06);
+  --nav-link-active-bg:   rgba(168,213,162,0.15);
+  --nav-link-active:      #a8d5a2;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.2s, color 0.2s;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.875rem;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, background 0.2s, color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+/* Fix select option text in dark mode */
+select option { background: var(--bg-surface); color: var(--text-primary); }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 0.75rem 1rem; text-align: left; }
+thead th {
+  background: var(--bg-surface-alt);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+tbody tr { border-bottom: 1px solid var(--bg-raised); }
+tbody tr:hover { background: var(--bg-hover); }
+tbody tr:last-child { border-bottom: none; }

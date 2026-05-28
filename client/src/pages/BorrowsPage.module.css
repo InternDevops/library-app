@@ -1,0 +1,36 @@
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.header h1 { font-size: 1.5rem; font-weight: 700; }
+
+.stats { display: flex; gap: 1rem; font-size: 0.875rem; color: var(--text-muted); }
+.overdueStat { color: var(--overdue-text); }
+
+.tabs { display: flex; gap: 0.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.tab, .activeTab {
+  background: transparent;
+  border-radius: 0;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--text-primary); }
+.activeTab { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+.error { color: var(--error); font-size: 0.875rem; margin-bottom: 0.75rem; }
+.loading { color: var(--text-muted); padding: 2rem 0; }
+
+.tableWrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bookTitle { font-weight: 500; color: var(--text-primary); }
+.overdueRow td { background: var(--overdue-bg) !important; }
+
+.returnBtn { background: var(--bg-raised); color: var(--text-label); font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+.returnBtn:hover { background: var(--bg-raised-hover); }
